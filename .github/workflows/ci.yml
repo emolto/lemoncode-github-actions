@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'hangman-api/**']
+  pull_request:
+    branches: [ main ]
+    paths: [ 'hangman-api/**']
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+      - name: Inspect machine
+        working-directory: ./hangman-api
+        run: |
+          ls -al
+          whoami
+          pwd
+          node -v
