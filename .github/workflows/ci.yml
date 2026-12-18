@@ -21,7 +21,7 @@ jobs:
       - name: Setup node version
         uses: actions/setup-node@v7
         with:
-          node-vesion: ${{matrix.node-version}}
+          node-version: ${{matrix.node-version}}
       - name: Build
         working-directory: ./hangman-api
         run: |
